@@ -25,9 +25,11 @@ const pool = await mysql.createConnection({
         );
 
         const [usuarioCriado] = await pool.query(
-            "SELECT * FROM usuario WHERE id=?", 
+            "SELECT * FROM usuario WHERE id_user=?", 
             results.insertId
-        )
+        );
+
+        return res.status(201).json(usuarioCriado)
     } catch (error) {
         console.log(error)
     }
@@ -37,13 +39,29 @@ const pool = await mysql.createConnection({
     try {
         const {body} = req;
         const [results] = await pool.query(
-            "INSERT INTO"
-        )
+            "INSERT INTO livro (titulo, autor, genero, total_paginas, tempo_leitura, resenha, nota, id_user) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            [body.titulo, body.autor, body.genero, body.total_paginas, body.tempo_leitura, body.resenha, body.nota, body.id_user]
+        );
+
+        const [livroCriado] = await pool.query(
+          "Select * from livro WHERE id_livro=?",
+          results.insertId
+        );
+
+        return res.status(201).json(livroCriado);
+
     } catch (error) {
-        
+        console.log(error)
     }
   })
 
+  app.get("leitura", async (req, res) => {
+    const { query } = req;
+
+    const [results] = await pool.query(`
+      SELECT titulo, autor, genero, total_paginas, tempo_leitura, resenha, nota FROM livro
+      `)
+  })
   
   app.listen(3000, () => {
     console.log(`Servidor rodando na porta: http://localhost:3000`)
