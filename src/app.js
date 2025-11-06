@@ -35,12 +35,21 @@ const pool = await mysql.createConnection({
     }
   })
 
+  app.get("/usuarios", async (req, res) => {
+    try {
+      const [results] = await pool.query("SELECT * FROM usuario");
+      res.send(results)
+    } catch (error) {
+      console.log(error)
+    }
+  })
+
   app.post("/leitura", async (req, res) => {
     try {
         const {body} = req;
         const [results] = await pool.query(
-            "INSERT INTO livro (titulo, autor, genero, total_paginas, tempo_leitura, resenha, nota, id_user) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            [body.titulo, body.autor, body.genero, body.total_paginas, body.tempo_leitura, body.resenha, body.nota, body.id_user]
+            "INSERT INTO livro (titulo, autor, genero, total_paginas, tempo_leitura, resenha, nota) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            [body.titulo, body.autor, body.genero, body.totalPaginas, body.tempoLeitura, body.resenhaLivro, body.nota]
         );
 
         const [livroCriado] = await pool.query(
@@ -55,13 +64,20 @@ const pool = await mysql.createConnection({
     }
   })
 
-  app.get("leitura", async (req, res) => {
-    const { query } = req;
-
-    const [results] = await pool.query(`
-      SELECT titulo, autor, genero, total_paginas, tempo_leitura, resenha, nota FROM livro
-      `)
+  app.get("/leitura", async (req, res) => {
+    try {
+      const [results] = await pool.query(`
+        SELECT * FROM livro
+        `);
+        res.send(results)
+    } catch (error) {
+      console.log(error)
+    }
   })
+
+
+
+
   
   app.listen(3000, () => {
     console.log(`Servidor rodando na porta: http://localhost:3000`)

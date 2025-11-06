@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblioFile</title>
+
+  <link rel="stylesheet" href="../style/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+              <a class="navbar-brand fw-bolder" href="#">BiblioFile</a>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Meus Livros</a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link active" aria-current="page" href="#">Comunidade</a>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Recomendações</a>
+                  </li>
+                </ul>
+                <form class="d-flex" role="search">
+                  <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                  <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+              </div>
+            </div>
+          </nav>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="row g-0">
+          <div class="col-md-4 d-flex justify-content-center">
+            <section class="card-user container-fluid">
+            </section>
+          </div>
+    
+          <div class="col-md-8 d-flex flex-column">
+            <h5>Meu Diário de Leitura</h5>
+            <section class="card-PostLivro">
+              <form id="frmPostLivro">
+                <div class="row g-3">
+
+                  <div class="col-md-6">
+                    <label for="tituloLivro" class="form-label">Título do Livro</label>
+                    <input type="text" class="form-control" id="tituloLivro" placeholder="Ex: Dom Casmurro">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="autorLivro" class="form-label">Autor</label>
+                    <input type="text" class="form-control" id="autorLivro" placeholder="Ex: Machado de Assis">
+                  </div>
+      
+                  <div class="col-md-6">
+                    <label for="totalPaginas" class="form-label">Total de Páginas</label>
+                    <input type="number" class="form-control" id="totalPaginas" placeholder="Ex: 150">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="generoLivro" class="form-label">Gênero do Livro</label>
+                    <select class="form-select" id="generoLivro">
+                      <option value="">Selecione...</option>
+                      <option>Drama</option>
+                      <option>Ficção Científica</option>
+                      <option>Terror</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="tempoLeitura" class="form-label">Tempo de Leitura</label>
+                    <input type="number" class="form-control" id="tempoLeitura" placeholder="Ex: 15">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="notaLivro" class="form-label">Sua nota (1 - 5)</label>
+                    <select class="form-select" id="notaLivro">
+                      <option value="" disabled selected>Selecione...</option>
+                      <option>1</option>
+                      <option>2</option>
+                      <option>3</option>
+                      <option>4</option>
+                      <option>5</option>
+                    </select>
+                  </div>
+                  <div class="col-md-12">
+                    <label for="resenhaLivro" class="form-label">Resenha (opcional)</label>
+                    <input type="text" class="form-control" id="resenhaLivro" placeholder="Ex: achei bem legal esse livro.">
+                  </div>
+                  <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">Cadastrar</button>
+                  </div>
+              </form>
+            </section>
+
+            <section class="card-Getlivro mt-3">
+              <div class="container-fluid"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+
+
+</body>
+
+<script>
+
+  document.getElementById("frmPostLivro").addEventListener('submit', function(){
+
+    const urlPostLivro = "http://localhost:3000/leitura"
+    const titulo = document.getElementById("tituloLivro").value;
+    const autor = document.getElementById("autorLivro").value;
+    const nota = document.getElementById("notaLivro").value;
+    const totalPaginas = document.getElementById("totalPaginas").value;
+    const tempoLeitura = document.getElementById("tempoLeitura").value;
+    const resenhaLivro = document.getElementById("resenhaLivro").value;
+
+    fetch(urlPostLivro, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        titulo: titulo,
+        autor: autor,
+        nota: nota,
+        totalPaginas: totalPaginas,
+        tempoLeitura: tempoLeitura,
+        resenhaLivro: resenhaLivro
+      })
+  })
+  .then((res) => {
+    if(!res.ok){
+      console.log("Erro");
+    }
+    return res.json();
+  }).then((data) => {
+    if(data){
+      return alert("Cadastro bem sucedido!")
+    }
+  })
+  .catch(error => console.log("Error", error))
+
+  })
+</script>
+</html>
