@@ -35,9 +35,10 @@ const pool = await mysql.createConnection({
     }
   })
 
-  app.get("/usuarios", async (req, res) => {
+  app.get("/usuarios/:id", async (req, res) => {
     try {
-      const [results] = await pool.query("SELECT * FROM usuario");
+      const {id} = req.params;
+      const [results] = await pool.query("SELECT usuario.nome, usuario.senha, usuario.email, (SELECT COUNT(livro.id_user)  FROM biblio_file.livro WHERE biblio_file.livro.id_user = usuario.id_user) AS qtd_livros, (SELECT AVG(livro.nota) FROM biblio_file.livro WHERE biblio_file.livro.id_user = usuario.id_user) AS media FROM usuario  WHERE id_user=?", id);
       res.send(results)
     } catch (error) {
       console.log(error)
@@ -47,9 +48,11 @@ const pool = await mysql.createConnection({
   app.post("/leitura", async (req, res) => {
     try {
         const {body} = req;
+        console.log(body);
+        
         const [results] = await pool.query(
             "INSERT INTO livro (titulo, autor, genero, total_paginas, tempo_leitura, resenha, nota) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            [body.titulo, body.autor, body.genero, body.totalPaginas, body.tempoLeitura, body.resenhaLivro, body.nota]
+            [body.titulo, body.autor, body.generoLivro, body.totalPaginas, body.tempoLeitura, body.resenhaLivro, body.nota]
         );
 
         const [livroCriado] = await pool.query(
@@ -58,7 +61,7 @@ const pool = await mysql.createConnection({
         );
 
         return res.status(201).json(livroCriado);
-
+        
     } catch (error) {
         console.log(error)
     }

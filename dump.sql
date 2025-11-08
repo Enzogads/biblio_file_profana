@@ -55,7 +55,7 @@ INSERT INTO livro (titulo, autor, genero, total_paginas, tempo_leitura, nota, re
 ('Clean Code', 'Robert C. Martin', 'Técnico', 464, 720, 10, 'Guia essencial para escrever código limpo, legível e manutenível.', 3), -- Carla
 ('Sapiens: Uma Breve História da Humanidade', 'Yuval Noah Harari', 'Não-ficção', 448, 660, 9, 'Panorama fascinante da evolução humana e suas revoluções.', 2); -- Bruno
 
-INSERT INTO `like` (livro_id, user_id) VALUES
+INSERT INTO `like` (id_livro, id_user) VALUES
 (1, 1),
 (1, 2),
 (2, 1),
@@ -65,7 +65,7 @@ INSERT INTO `like` (livro_id, user_id) VALUES
 (4, 3),
 (5, 2);
 
-INSERT INTO comment (message, id_livro, id_user) VALUES
+INSERT INTO comments (message, id_livro, id_user) VALUES
 ('Livro essencial para entender o mundo atual.', 1, 1),
 ('A vigilância nunca foi tão atual.', 1, 2),
 ('"O essencial é invisível aos olhos" - frase marcante!', 2, 3),
